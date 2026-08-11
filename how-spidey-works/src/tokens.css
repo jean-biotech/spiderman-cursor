@@ -1,0 +1,24 @@
+:root {
+  --paper: #F1E6C7;
+  --ink: #1A1614;
+  --spidey-red: #D8342A;
+  --comic-yellow: #E9B840;
+  --news-blue: #2C4A6B;
+  --halftone: #8B7355;
+  --stamp-red: #A03B2C;
+  --paper-deep: #E8D9A8;
+  --paper-edge: #D4C49A;
+  --ink-faded: #3A322C;
+  --cream-hotspot: #F7EFD4;
+
+  --font-display: "Bungee", sans-serif;
+  --font-mono: "Special Elite", monospace;
+  --font-body: "Newsreader", Georgia, serif;
+  --font-accent: "Alfa Slab One", serif;
+
+  --text-display: clamp(48px, 8vw, 96px);
+  --text-system: 32px;
+  --text-body: 18px;
+  --text-meta: 12px;
+  --text-cta: 22px;
+}
