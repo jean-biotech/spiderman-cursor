@@ -83,22 +83,22 @@ export default function Landing({ onEnter, onHotspot }) {
 
         {/* Right: copy ~45% */}
         <section className="relative flex w-full flex-col justify-center px-6 pb-24 pt-2 lg:w-[45%] lg:px-10 lg:pb-20 lg:pt-16 xl:pr-16">
-          <p className="mb-3 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.15em] text-[var(--news-blue)]">
+          <p className="mb-3 font-mono-zine text-[11px] tracking-[0.15em] text-[var(--news-blue)]">
             CASE FILE No. 001 · MARVEL BIOLOGY SERIES
           </p>
 
           <h1
-            className="mb-4 max-w-[12ch] font-[family-name:var(--font-display)] text-[var(--text-display)] leading-[0.9] text-[var(--ink)]"
+            className="mb-4 max-w-[12ch] font-display text-[var(--text-display)] leading-[0.9] text-[var(--ink)]"
             style={{ transform: 'rotate(-1deg)' }}
           >
             HOW SPIDER-MAN ACTUALLY WORKS
           </h1>
 
-          <p className="mb-5 max-w-md font-[family-name:var(--font-body)] text-[18px] italic leading-[1.5] text-[var(--ink-faded)]">
+          <p className="mb-5 max-w-md font-body text-[18px] italic leading-[1.5] text-[var(--ink-faded)]">
             A biology explainer for people who cried at Brand New Day.
           </p>
 
-          <p className="mb-8 max-w-md font-[family-name:var(--font-body)] text-[17px] leading-[1.7] text-[var(--ink)] sm:text-[18px]">
+          <p className="mb-8 max-w-md font-body text-[17px] leading-[1.7] text-[var(--ink)] sm:text-[18px]">
             Peter Parker got bit by a spider and gained superpowers. But have you ever wondered what actually happens in his body? Click any hotspot to explore six biological systems.
           </p>
 
@@ -126,17 +126,17 @@ export default function Landing({ onEnter, onHotspot }) {
             <button
               type="button"
               onClick={onEnter}
-              className="comic-underline font-[family-name:var(--font-accent)] text-[20px] text-[var(--spidey-red)] transition-transform hover:translate-x-1 sm:text-[22px]"
+              className="comic-underline font-accent text-[20px] text-[var(--spidey-red)] transition-transform hover:translate-x-1 sm:text-[22px]"
             >
               → ENTER THE CASE FILE
             </button>
           </div>
 
-          <p className="font-[family-name:var(--font-mono)] text-[11px] tracking-[0.12em] text-[var(--halftone)] sm:text-[12px]">
+          <p className="font-mono-zine text-[11px] tracking-[0.12em] text-[var(--halftone)] sm:text-[12px]">
             6 SYSTEMS · APPROX. 4 MIN READ · GRAPHICS BY CASE FILE LAB
           </p>
 
-          <p className="absolute bottom-8 right-6 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.2em] text-[var(--halftone)] lg:bottom-16 lg:right-10">
+          <p className="absolute bottom-8 right-6 font-mono-zine text-[10px] tracking-[0.2em] text-[var(--halftone)] lg:bottom-16 lg:right-10">
             MMXXVI · ISSUE 001
           </p>
         </section>
@@ -144,13 +144,13 @@ export default function Landing({ onEnter, onHotspot }) {
 
       <footer className="absolute bottom-0 left-0 right-0 z-20 border-t border-dashed border-[var(--ink)]/40 bg-[var(--paper)]/80 px-4 py-3 backdrop-blur-[2px]">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2">
-          <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] text-[var(--ink)] sm:text-[11px]">
+          <span className="font-mono-zine text-[10px] tracking-[0.15em] text-[var(--ink)] sm:text-[11px]">
             COVER STORY
           </span>
-          <span className="font-[family-name:var(--font-display)] text-[11px] text-[var(--ink)] sm:text-[13px]">
+          <span className="font-display text-[11px] text-[var(--ink)] sm:text-[13px]">
             SPIDER-MAN BIOLOGY
           </span>
-          <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] text-[var(--ink)] sm:text-[11px]">
+          <span className="font-mono-zine text-[10px] tracking-[0.15em] text-[var(--ink)] sm:text-[11px]">
             01/06
           </span>
         </div>

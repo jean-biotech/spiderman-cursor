@@ -101,7 +101,7 @@ export default function App() {
             <PaperTexture />
             <HalftonePattern id="loading-halftone" opacity={0.12} />
             <p
-              className="relative z-10 font-[family-name:var(--font-mono)] text-[14px] tracking-[0.2em] text-[var(--ink)]"
+              className="relative z-10 font-mono-zine text-[14px] tracking-[0.2em] text-[var(--ink)]"
               style={{ transform: 'rotate(-1deg)' }}
             >
               Loading case file...
@@ -126,22 +126,22 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setView('landing')}
-                className="font-[family-name:var(--font-mono)] text-[11px] tracking-[0.12em] text-[var(--news-blue)] hover:text-[var(--spidey-red)]"
+                className="font-mono-zine text-[11px] tracking-[0.12em] text-[var(--news-blue)] hover:text-[var(--spidey-red)]"
               >
                 ← COVER
               </button>
-              <span className="font-[family-name:var(--font-display)] text-[12px] text-[var(--ink)] sm:text-[14px]">
+              <span className="font-display text-[12px] text-[var(--ink)] sm:text-[14px]">
                 CASE FILE 001
               </span>
               <div className="flex items-center gap-3">
-                <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.12em] text-[var(--halftone)] sm:text-[11px]">
+                <span className="font-mono-zine text-[10px] tracking-[0.12em] text-[var(--halftone)] sm:text-[11px]">
                   {viewed.length}/6 VIEWED
                 </span>
                 {allViewed && (
                   <button
                     type="button"
                     onClick={() => setView('ending')}
-                    className="font-[family-name:var(--font-accent)] text-[13px] text-[var(--spidey-red)] underline decoration-2 underline-offset-4 sm:text-[14px]"
+                    className="font-accent text-[13px] text-[var(--spidey-red)] underline decoration-2 underline-offset-4 sm:text-[14px]"
                   >
                     → FINISH CASE
                   </button>
