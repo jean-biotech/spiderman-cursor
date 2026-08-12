@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img">
+  <rect width="1200" height="630" fill="#F1E6C7"/>
+  <circle cx="80" cy="80" r="3" fill="#8B7355" opacity="0.3"/>
+  <circle cx="100" cy="90" r="3" fill="#8B7355" opacity="0.3"/>
+  <text x="80" y="120" font-family="Georgia, serif" font-size="22" fill="#2C4A6B" letter-spacing="4">CASE FILE No. 001</text>
+  <text x="80" y="260" font-family="Impact, sans-serif" font-size="72" fill="#1A1614">HOW SPIDER-MAN</text>
+  <text x="80" y="340" font-family="Impact, sans-serif" font-size="72" fill="#1A1614">ACTUALLY WORKS</text>
+  <text x="80" y="420" font-family="Georgia, serif" font-size="28" font-style="italic" fill="#3A322C">A biology explainer for people who cried at Brand New Day.</text>
+  <polygon points="980,180 1010,260 1100,260 1030,310 1055,400 980,340 905,400 930,310 860,260 950,260" fill="#E9B840" stroke="#1A1614" stroke-width="4"/>
+  <rect x="80" y="520" width="200" height="8" fill="#D8342A"/>
+</svg>
