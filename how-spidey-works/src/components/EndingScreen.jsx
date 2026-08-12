@@ -26,7 +26,7 @@ export default function EndingScreen({ onRestart }) {
           return true
         },
         style: {
-          fontFamily: '"Alfa Slab One", "Bungee", "Special Elite", "Newsreader", Georgia, serif',
+          fontFamily: '"Alfa Slab One", "Bungee", "Special Elite", "EB Garamond", Georgia, serif',
         },
       })
       const link = document.createElement('a')
@@ -61,14 +61,14 @@ export default function EndingScreen({ onRestart }) {
           className="w-full"
         >
           <p className="mb-3 font-mono-zine text-[11px] tracking-[0.18em] text-[var(--news-blue)]">
-            FINAL DISPOSITION · CASE FILE 001
+            FINAL DISPOSITION · CASE FILE 1
           </p>
 
           <h1
             className="mb-4 font-display text-[clamp(36px,7vw,72px)] leading-[0.95] text-[var(--ink)]"
             style={{ transform: 'rotate(-0.8deg)' }}
           >
-            CASE FILE 001: CLOSED
+            CASE FILE 1: CLOSED
           </h1>
 
           <p className="mb-8 max-w-xl font-body text-[18px] italic leading-[1.5] text-[var(--ink-faded)] sm:text-[20px]">
@@ -111,7 +111,7 @@ export default function EndingScreen({ onRestart }) {
             <div className="relative z-10">
               <div className="mb-2 flex items-center justify-between">
                 <span className="font-mono-zine text-[10px] tracking-[0.15em] text-[var(--news-blue)]">
-                  CASE FILE 001
+                  CASE FILE 1
                 </span>
                 <span className="font-mono-zine text-[10px] tracking-[0.15em] text-[var(--halftone)]">
                   MMXXVI

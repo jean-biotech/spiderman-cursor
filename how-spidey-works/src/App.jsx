@@ -6,6 +6,8 @@ import EndingScreen from './components/EndingScreen'
 import SpiderMan from './components/SpiderMan'
 import PaperTexture from './components/PaperTexture'
 import HalftonePattern from './components/HalftonePattern'
+import DustMotes from './components/DustMotes'
+import ArchivalStamps from './components/ArchivalStamps'
 import { systems, STORAGE_KEY } from './data/systems'
 
 function loadViewed() {
@@ -120,6 +122,7 @@ export default function App() {
           >
             <PaperTexture />
             <HalftonePattern id="explore-halftone" opacity={0.1} />
+            <DustMotes />
 
             {/* Top bar */}
             <header className="relative z-20 flex items-center justify-between border-b border-dashed border-[var(--ink)]/35 px-4 py-3 sm:px-6">
@@ -131,7 +134,7 @@ export default function App() {
                 ← COVER
               </button>
               <span className="font-display text-[12px] text-[var(--ink)] sm:text-[14px]">
-                CASE FILE 001
+                CASE FILE 1
               </span>
               <div className="flex items-center gap-3">
                 <span className="font-mono-zine text-[10px] tracking-[0.12em] text-[var(--halftone)] sm:text-[11px]">
@@ -163,11 +166,13 @@ export default function App() {
             <div className="relative z-10 flex min-h-[calc(100vh-52px)] flex-col lg:flex-row">
               {/* Left panel ~45% */}
               <section className="relative flex w-full items-center justify-center border-b border-dashed border-[var(--ink)]/30 px-4 py-6 lg:w-[45%] lg:border-b-0 lg:border-r lg:px-6 lg:py-8">
+                <ArchivalStamps variant="left" />
                 <SpiderMan
                   selectedId={selectedId}
+                  viewedIds={viewed}
                   onSelect={selectSystem}
                   showLabels
-                  className="w-full max-w-[420px] lg:max-w-none"
+                  className="relative z-10 w-full max-w-[420px] lg:max-w-none"
                 />
               </section>
 
@@ -176,6 +181,7 @@ export default function App() {
                 <CaseFilePanel
                   system={systems.find((s) => s.id === selectedId) || null}
                   onNext={selectSystem}
+                  onSelectSystem={selectSystem}
                   canFinish={allViewed}
                   onFinish={() => setView('ending')}
                 />

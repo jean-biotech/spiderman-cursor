@@ -32,6 +32,7 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-body);
+    font-weight: 500;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -67,6 +68,7 @@
 
   .font-body {
     font-family: var(--font-body);
+    font-weight: 500;
   }
 
   .font-accent {
@@ -100,9 +102,36 @@
     min-height: 100%;
   }
 
-  /* Soft ink bleed on red shapes via slight blur on selected accents */
-  .ink-bleed {
-    filter: contrast(1.05) saturate(1.05);
+  .notebook-notes {
+    background:
+      repeating-linear-gradient(
+        transparent,
+        transparent 23px,
+        rgba(155, 184, 212, 0.35) 23px,
+        rgba(155, 184, 212, 0.35) 24px
+      ),
+      var(--cream-hotspot);
+  }
+
+  @keyframes dust-drift {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.35;
+    }
+    90% {
+      opacity: 0.25;
+    }
+    100% {
+      transform: translate(30px, -80px);
+      opacity: 0;
+    }
+  }
+
+  .dust-mote {
+    animation: dust-drift linear infinite;
   }
 }
 

@@ -1,18 +1,18 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { systems } from '../data/systems'
 
-function ActionLines({ opacity = 0.2 }) {
-  const lines = Array.from({ length: 18 }, (_, i) => {
-    const angle = (i / 18) * Math.PI * 2
-    const x1 = 200 + Math.cos(angle) * 55
-    const y1 = 220 + Math.sin(angle) * 55
-    const x2 = 200 + Math.cos(angle) * 195
-    const y2 = 220 + Math.sin(angle) * 195
+function ActionLines({ opacity = 0.2, cx = 200, cy = 230 }) {
+  const lines = Array.from({ length: 20 }, (_, i) => {
+    const angle = (i / 20) * Math.PI * 2
+    const x1 = cx + Math.cos(angle) * 50
+    const y1 = cy + Math.sin(angle) * 50
+    const x2 = cx + Math.cos(angle) * 200
+    const y2 = cy + Math.sin(angle) * 200
     return { x1, y1, x2, y2 }
   })
 
   return (
-    <g opacity={opacity} stroke="var(--ink)" strokeWidth="1.2">
+    <g opacity={opacity} stroke="var(--ink)" strokeWidth="1">
       {lines.map((line, i) => (
         <line key={i} {...line} />
       ))}
@@ -20,143 +20,209 @@ function ActionLines({ opacity = 0.2 }) {
   )
 }
 
-function SpideyFigure() {
+function LandingLines({ x, y, angle = 0 }) {
+  return (
+    <g transform={`translate(${x}, ${y}) rotate(${angle})`} opacity="0.45" stroke="#1A1614" strokeWidth="1">
+      <line x1="-8" y1="4" x2="-18" y2="10" />
+      <line x1="0" y1="6" x2="0" y2="16" />
+      <line x1="8" y1="4" x2="18" y2="10" />
+      <line x1="-4" y1="-2" x2="-12" y2="-8" />
+      <line x1="4" y1="-2" x2="12" y2="-8" />
+    </g>
+  )
+}
+
+function CrossHatch({ x, y, w, h }) {
+  const lines = []
+  for (let i = 0; i < 5; i++) {
+    lines.push(
+      <line key={`a${i}`} x1={x + i * 3} y1={y} x2={x + i * 3 - 8} y2={y + h} stroke="#1A1614" strokeWidth="0.6" opacity="0.25" />,
+      <line key={`b${i}`} x1={x + i * 3} y1={y + h} x2={x + i * 3 + 8} y2={y} stroke="#1A1614" strokeWidth="0.6" opacity="0.2" />,
+    )
+  }
+  return <g>{lines}</g>
+}
+
+function WebPattern({ cx, cy, rx, ry, lines = 6 }) {
+  const radial = Array.from({ length: lines }, (_, i) => {
+    const angle = (i / lines) * Math.PI * 2 - Math.PI / 2
+    return (
+      <line
+        key={`r${i}`}
+        x1={cx}
+        y1={cy}
+        x2={cx + Math.cos(angle) * rx}
+        y2={cy + Math.sin(angle) * ry}
+        stroke="#1A1614"
+        strokeWidth="1.2"
+        opacity="0.45"
+      />
+    )
+  })
+  const arcs = [0.35, 0.55, 0.75].map((scale, i) => (
+    <ellipse
+      key={`a${i}`}
+      cx={cx}
+      cy={cy}
+      rx={rx * scale}
+      ry={ry * scale}
+      fill="none"
+      stroke="#1A1614"
+      strokeWidth="1"
+      opacity="0.35"
+    />
+  ))
+  return <g>{radial}{arcs}</g>
+}
+
+function SpideyFigure({ reduceMotion }) {
   return (
     <g>
-      {/* Halftone body shading via circles */}
       <defs>
-        <pattern id="spidey-halftone" width="5" height="5" patternUnits="userSpaceOnUse">
-          <circle cx="2.5" cy="2.5" r="1" fill="#8B7355" opacity="0.35" />
+        <pattern id="spidey-red-halftone" width="4" height="4" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.75" fill="#8B1A14" opacity="0.15" />
         </pattern>
         <pattern id="spidey-blue-tone" width="4" height="4" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="0.9" fill="#2C4A6B" opacity="0.45" />
         </pattern>
       </defs>
 
-      {/* Crouched pose figure */}
-      {/* Legs */}
-      <path
-        d="M165 280 C155 310 140 340 125 365 C118 378 108 390 95 398"
-        fill="none"
-        stroke="#1A1614"
-        strokeWidth="14"
-        strokeLinecap="round"
-      />
-      <path
-        d="M165 280 C155 310 140 340 125 365 C118 378 108 390 95 398"
-        fill="none"
-        stroke="#D8342A"
-        strokeWidth="10"
-        strokeLinecap="round"
-      />
-      <path
-        d="M235 280 C250 312 270 342 290 362 C300 374 315 385 330 392"
-        fill="none"
-        stroke="#1A1614"
-        strokeWidth="14"
-        strokeLinecap="round"
-      />
-      <path
-        d="M235 280 C250 312 270 342 290 362 C300 374 315 385 330 392"
-        fill="none"
-        stroke="#D8342A"
-        strokeWidth="10"
-        strokeLinecap="round"
-      />
+      {/* Animated halftone overlay on red areas */}
+      <motion.g
+        animate={reduceMotion ? undefined : { x: [0, 1.5, 0], y: [0, -1, 0] }}
+        transition={reduceMotion ? undefined : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        {/* Dynamic crouched pose — wider, lower */}
+        {/* Left leg — bent back */}
+        <path
+          d="M155 295 C130 330 105 365 78 395 C68 408 55 418 42 422"
+          fill="none"
+          stroke="#1A1614"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <path
+          d="M155 295 C130 330 105 365 78 395 C68 408 55 418 42 422"
+          fill="none"
+          stroke="#D8342A"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M155 295 C130 330 105 365 78 395 C68 408 55 418 42 422"
+          fill="none"
+          stroke="url(#spidey-red-halftone)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
 
-      {/* Boots */}
-      <ellipse cx="92" cy="400" rx="22" ry="10" fill="#1A1614" />
-      <ellipse cx="92" cy="398" rx="18" ry="7" fill="#D8342A" />
-      <ellipse cx="333" cy="394" rx="22" ry="10" fill="#1A1614" />
-      <ellipse cx="333" cy="392" rx="18" ry="7" fill="#D8342A" />
+        {/* Right leg — spring ready */}
+        <path
+          d="M245 290 C275 320 305 350 335 375 C348 388 358 398 368 405"
+          fill="none"
+          stroke="#1A1614"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <path
+          d="M245 290 C275 320 305 350 335 375 C348 388 358 398 368 405"
+          fill="none"
+          stroke="#D8342A"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
 
-      {/* Torso */}
-      <ellipse cx="200" cy="235" rx="52" ry="62" fill="#1A1614" />
-      <ellipse cx="200" cy="235" rx="46" ry="56" fill="#D8342A" />
-      <ellipse cx="200" cy="235" rx="46" ry="56" fill="url(#spidey-halftone)" />
+        {/* Boots */}
+        <ellipse cx="38" cy="424" rx="24" ry="11" fill="#1A1614" />
+        <ellipse cx="38" cy="422" rx="19" ry="8" fill="#D8342A" />
+        <ellipse cx="38" cy="422" rx="19" ry="8" fill="url(#spidey-red-halftone)" />
+        <CrossHatch x={28} y={415} w={20} h={12} />
+        <ellipse cx="372" cy="407" rx="24" ry="11" fill="#1A1614" />
+        <ellipse cx="372" cy="405" rx="19" ry="8" fill="#D8342A" />
+        <LandingLines x={38} y={420} angle={-15} />
+        <LandingLines x={372} y={403} angle={20} />
 
-      {/* Spider emblem */}
-      <g transform="translate(200,230)" fill="#1A1614">
-        <ellipse cx="0" cy="0" rx="10" ry="12" />
-        <path d="M-8,-4 C-22,-14 -28,-8 -30,-2" stroke="#1A1614" strokeWidth="2.5" fill="none" />
-        <path d="M8,-4 C22,-14 28,-8 30,-2" stroke="#1A1614" strokeWidth="2.5" fill="none" />
-        <path d="M-9,2 C-24,0 -28,10 -26,16" stroke="#1A1614" strokeWidth="2.5" fill="none" />
-        <path d="M9,2 C24,0 28,10 26,16" stroke="#1A1614" strokeWidth="2.5" fill="none" />
-        <path d="M-6,8 C-18,16 -16,24 -12,28" stroke="#1A1614" strokeWidth="2.5" fill="none" />
-        <path d="M6,8 C18,16 16,24 12,28" stroke="#1A1614" strokeWidth="2.5" fill="none" />
-      </g>
+        {/* Torso — leaned forward */}
+        <ellipse cx="205" cy="245" rx="54" ry="58" fill="#1A1614" />
+        <ellipse cx="205" cy="245" rx="48" ry="52" fill="#D8342A" />
+        <ellipse cx="205" cy="245" rx="48" ry="52" fill="url(#spidey-red-halftone)" />
+        <WebPattern cx={205} cy={245} rx={46} ry={50} lines={8} />
 
-      {/* Web pattern lines on torso */}
-      <path d="M165 210 Q200 195 235 210" stroke="#1A1614" strokeWidth="1.2" fill="none" opacity="0.55" />
-      <path d="M160 240 Q200 225 240 240" stroke="#1A1614" strokeWidth="1.2" fill="none" opacity="0.55" />
-      <path d="M165 270 Q200 255 235 270" stroke="#1A1614" strokeWidth="1.2" fill="none" opacity="0.55" />
-      <path d="M185 185 L185 285" stroke="#1A1614" strokeWidth="1" fill="none" opacity="0.4" />
-      <path d="M215 185 L215 285" stroke="#1A1614" strokeWidth="1" fill="none" opacity="0.4" />
+        {/* Spider emblem */}
+        <g transform="translate(205,240)" fill="#1A1614">
+          <ellipse cx="0" cy="0" rx="10" ry="12" />
+          <path d="M-8,-4 C-22,-14 -28,-8 -30,-2" stroke="#1A1614" strokeWidth="1.5" fill="none" />
+          <path d="M8,-4 C22,-14 28,-8 30,-2" stroke="#1A1614" strokeWidth="1.5" fill="none" />
+          <path d="M-9,2 C-24,0 -28,10 -26,16" stroke="#1A1614" strokeWidth="1.5" fill="none" />
+          <path d="M9,2 C24,0 28,10 26,16" stroke="#1A1614" strokeWidth="1.5" fill="none" />
+          <path d="M-6,8 C-18,16 -16,24 -12,28" stroke="#1A1614" strokeWidth="1.5" fill="none" />
+          <path d="M6,8 C18,16 16,24 12,28" stroke="#1A1614" strokeWidth="1.5" fill="none" />
+        </g>
 
-      {/* Right arm (viewer left) reaching down */}
-      <path
-        d="M158 200 C130 220 105 250 88 285"
-        fill="none"
-        stroke="#1A1614"
-        strokeWidth="13"
-        strokeLinecap="round"
-      />
-      <path
-        d="M158 200 C130 220 105 250 88 285"
-        fill="none"
-        stroke="#2C4A6B"
-        strokeWidth="9"
-        strokeLinecap="round"
-      />
-      <path
-        d="M158 200 C130 220 105 250 88 285"
-        fill="none"
-        stroke="url(#spidey-blue-tone)"
-        strokeWidth="9"
-        strokeLinecap="round"
-      />
+        {/* Right arm reaching — wall crawl */}
+        <path
+          d="M158 210 C120 225 85 255 72 295"
+          fill="none"
+          stroke="#1A1614"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <path
+          d="M158 210 C120 225 85 255 72 295"
+          fill="none"
+          stroke="#2C4A6B"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M158 210 C120 225 85 255 72 295"
+          fill="none"
+          stroke="url(#spidey-blue-tone)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
 
-      {/* Left arm (viewer right) planted */}
-      <path
-        d="M242 200 C275 215 300 245 318 275"
-        fill="none"
-        stroke="#1A1614"
-        strokeWidth="13"
-        strokeLinecap="round"
-      />
-      <path
-        d="M242 200 C275 215 300 245 318 275"
-        fill="none"
-        stroke="#2C4A6B"
-        strokeWidth="9"
-        strokeLinecap="round"
-      />
+        {/* Left arm braced */}
+        <path
+          d="M252 208 C290 218 325 248 345 285"
+          fill="none"
+          stroke="#1A1614"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <path
+          d="M252 208 C290 218 325 248 345 285"
+          fill="none"
+          stroke="#2C4A6B"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
 
-      {/* Hands */}
-      <ellipse cx="86" cy="292" rx="14" ry="11" fill="#1A1614" />
-      <ellipse cx="86" cy="292" rx="11" ry="8" fill="#D8342A" />
-      <ellipse cx="322" cy="280" rx="14" ry="11" fill="#1A1614" />
-      <ellipse cx="322" cy="280" rx="11" ry="8" fill="#D8342A" />
+        {/* Hands */}
+        <ellipse cx="68" cy="302" rx="15" ry="12" fill="#1A1614" />
+        <ellipse cx="68" cy="302" rx="12" ry="9" fill="#D8342A" />
+        <ellipse cx="68" cy="302" rx="12" ry="9" fill="url(#spidey-red-halftone)" />
+        <LandingLines x={68} y={298} angle={-25} />
+        <ellipse cx="350" cy="290" rx="15" ry="12" fill="#1A1614" />
+        <ellipse cx="350" cy="290" rx="12" ry="9" fill="#D8342A" />
+        <LandingLines x={350} y={286} angle={30} />
 
-      {/* Head / mask */}
-      <ellipse cx="200" cy="145" rx="38" ry="42" fill="#1A1614" />
-      <ellipse cx="200" cy="145" rx="34" ry="38" fill="#D8342A" />
-      <ellipse cx="200" cy="145" rx="34" ry="38" fill="url(#spidey-halftone)" opacity="0.5" />
+        {/* Head — tilted */}
+        <g transform="rotate(-8 205 150)">
+          <ellipse cx="205" cy="150" rx="38" ry="40" fill="#1A1614" />
+          <ellipse cx="205" cy="150" rx="34" ry="36" fill="#D8342A" />
+          <ellipse cx="205" cy="150" rx="34" ry="36" fill="url(#spidey-red-halftone)" />
+          <WebPattern cx={205} cy={150} rx={32} ry={34} lines={7} />
 
-      {/* Eye lenses */}
-      <ellipse cx="185" cy="145" rx="12" ry="16" fill="#F1E6C7" stroke="#1A1614" strokeWidth="2.5" />
-      <ellipse cx="215" cy="145" rx="12" ry="16" fill="#F1E6C7" stroke="#1A1614" strokeWidth="2.5" />
-      <ellipse cx="185" cy="147" rx="7" ry="10" fill="#1A1614" opacity="0.15" />
-      <ellipse cx="215" cy="147" rx="7" ry="10" fill="#1A1614" opacity="0.15" />
+          <ellipse cx="190" cy="152" rx="13" ry="17" fill="#F1E6C7" stroke="#1A1614" strokeWidth="2" />
+          <ellipse cx="220" cy="152" rx="13" ry="17" fill="#F1E6C7" stroke="#1A1614" strokeWidth="2" />
+          <ellipse cx="190" cy="154" rx="7" ry="10" fill="#1A1614" opacity="0.12" />
+          <ellipse cx="220" cy="154" rx="7" ry="10" fill="#1A1614" opacity="0.12" />
+        </g>
 
-      {/* Web lines on mask */}
-      <path d="M170 125 Q200 118 230 125" stroke="#1A1614" strokeWidth="1" fill="none" opacity="0.5" />
-      <path d="M168 145 Q200 138 232 145" stroke="#1A1614" strokeWidth="1" fill="none" opacity="0.5" />
-      <path d="M172 165 Q200 158 228 165" stroke="#1A1614" strokeWidth="1" fill="none" opacity="0.5" />
-      <line x1="200" y1="110" x2="200" y2="180" stroke="#1A1614" strokeWidth="1" opacity="0.4" />
-
-      {/* Ink registration offset accent */}
-      <ellipse cx="202" cy="147" rx="34" ry="38" fill="none" stroke="#2C4A6B" strokeWidth="1" opacity="0.25" />
+        {/* Registration offset */}
+        <ellipse cx="207" cy="152" rx="34" ry="36" fill="none" stroke="#2C4A6B" strokeWidth="1" opacity="0.2" />
+      </motion.g>
     </g>
   )
 }
@@ -164,11 +230,13 @@ function SpideyFigure() {
 function Hotspot({
   system,
   selectedId,
+  viewedIds = [],
   onSelect,
   showLabels = true,
   reduceMotion,
 }) {
   const isSelected = selectedId === system.id
+  const isViewed = viewedIds.includes(system.id)
   const cx = (system.hotspotPosition.x / 100) * 400
   const cy = (system.hotspotPosition.y / 100) * 440
   const labelSide = system.hotspotPosition.x > 50 ? 1 : -1
@@ -190,7 +258,12 @@ function Hotspot({
       {isSelected && (
         <motion.g
           initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          animate={reduceMotion ? { scale: 1, opacity: 1 } : { scale: [1, 1.05, 1], opacity: 1 }}
+          transition={
+            reduceMotion
+              ? { duration: 0.2 }
+              : { scale: { duration: 2.5, repeat: Infinity, ease: 'easeInOut' }, opacity: { duration: 0.2 } }
+          }
           style={{ transformOrigin: `${cx}px ${cy}px` }}
         >
           <polygon
@@ -228,7 +301,6 @@ function Hotspot({
           stroke="#D8342A"
           strokeWidth="3"
         />
-        {/* Registration offset ring */}
         <circle
           cx={cx + 1.5}
           cy={cy + 1}
@@ -249,7 +321,6 @@ function Hotspot({
           {system.id}
         </text>
 
-        {/* Hover bang */}
         <g className="hotspot-bang pointer-events-none opacity-0 transition-opacity duration-150">
           <polygon
             points={`${cx + 22},${cy - 28} ${cx + 26},${cy - 18} ${cx + 36},${cy - 16} ${cx + 28},${cy - 10} ${cx + 30},${cy} ${cx + 22},${cy - 6} ${cx + 14},${cy} ${cx + 16},${cy - 10} ${cx + 8},${cy - 16} ${cx + 18},${cy - 18}`}
@@ -257,32 +328,40 @@ function Hotspot({
             stroke="#1A1614"
             strokeWidth="1"
           />
-          <text
-            x={cx + 22}
-            y={cy - 12}
-            textAnchor="middle"
-            fontFamily="Bungee, sans-serif"
-            fontSize="10"
-            fill="#1A1614"
-          >
+          <text x={cx + 22} y={cy - 12} textAnchor="middle" fontFamily="Bungee, sans-serif" fontSize="10" fill="#1A1614">
             !
           </text>
         </g>
       </motion.g>
 
       {showLabels && (
-        <text
-          x={cx + labelSide * 28}
-          y={cy + 4}
-          textAnchor={labelSide > 0 ? 'start' : 'end'}
-          fontFamily="Special Elite, monospace"
-          fontSize="10"
-          fill="#1A1614"
-          letterSpacing="1.2"
-          opacity="0.85"
-        >
-          {system.hotspotLabel}
-        </text>
+        <g>
+          <text
+            x={cx + labelSide * 28}
+            y={cy + 4}
+            textAnchor={labelSide > 0 ? 'start' : 'end'}
+            fontFamily="Special Elite, monospace"
+            fontSize="10"
+            fill="#1A1614"
+            letterSpacing="1.2"
+            opacity="0.85"
+          >
+            {system.hotspotLabel}
+          </text>
+          {isViewed && (
+            <text
+              x={cx + labelSide * 28}
+              y={cy + 16}
+              textAnchor={labelSide > 0 ? 'start' : 'end'}
+              fontFamily="Special Elite, monospace"
+              fontSize="7"
+              fill="#A03B2C"
+              letterSpacing="0.8"
+            >
+              STAMPED
+            </text>
+          )}
+        </g>
       )}
     </g>
   )
@@ -290,6 +369,7 @@ function Hotspot({
 
 export default function SpiderMan({
   selectedId = null,
+  viewedIds = [],
   onSelect,
   showLabels = true,
   showActionLines = true,
@@ -306,13 +386,14 @@ export default function SpiderMan({
         role="img"
         aria-label="Spider-Man anatomy chart with six interactive hotspots"
       >
-        {showActionLines && <ActionLines opacity={0.18} />}
-        <SpideyFigure />
+        {showActionLines && <ActionLines opacity={0.16} cx={205} cy={240} />}
+        <SpideyFigure reduceMotion={reduceMotion} />
         {systems.map((system) => (
           <Hotspot
             key={system.id}
             system={system}
             selectedId={selectedId}
+            viewedIds={viewedIds}
             onSelect={onSelect}
             showLabels={showLabels && !compact}
             reduceMotion={reduceMotion}
@@ -331,23 +412,18 @@ export function SpideyThumbsUp({ className = '' }) {
           <circle cx="2" cy="2" r="0.8" fill="#8B7355" opacity="0.4" />
         </pattern>
       </defs>
-      {/* Body */}
       <ellipse cx="100" cy="150" rx="40" ry="48" fill="#1A1614" />
       <ellipse cx="100" cy="150" rx="35" ry="43" fill="#D8342A" />
       <ellipse cx="100" cy="150" rx="35" ry="43" fill="url(#thumb-halftone)" />
-      {/* Spider */}
       <ellipse cx="100" cy="148" rx="8" ry="10" fill="#1A1614" />
-      {/* Head */}
       <ellipse cx="100" cy="80" rx="32" ry="36" fill="#1A1614" />
       <ellipse cx="100" cy="80" rx="28" ry="32" fill="#D8342A" />
       <ellipse cx="88" cy="80" rx="10" ry="14" fill="#F1E6C7" stroke="#1A1614" strokeWidth="2" />
       <ellipse cx="112" cy="80" rx="10" ry="14" fill="#F1E6C7" stroke="#1A1614" strokeWidth="2" />
-      {/* Thumbs up arm */}
       <path d="M130 140 C155 120 165 100 168 78" fill="none" stroke="#1A1614" strokeWidth="12" strokeLinecap="round" />
       <path d="M130 140 C155 120 165 100 168 78" fill="none" stroke="#2C4A6B" strokeWidth="8" strokeLinecap="round" />
       <ellipse cx="168" cy="68" rx="12" ry="16" fill="#D8342A" stroke="#1A1614" strokeWidth="2" />
       <rect x="160" y="48" width="10" height="18" rx="4" fill="#D8342A" stroke="#1A1614" strokeWidth="2" />
-      {/* Other arm */}
       <path d="M70 145 C50 165 45 185 48 200" fill="none" stroke="#1A1614" strokeWidth="12" strokeLinecap="round" />
       <path d="M70 145 C50 165 45 185 48 200" fill="none" stroke="#2C4A6B" strokeWidth="8" strokeLinecap="round" />
     </svg>

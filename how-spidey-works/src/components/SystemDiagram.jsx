@@ -1,3 +1,5 @@
+import { SecondaryDiagramsBelow } from './SecondaryDiagrams'
+
 function HandDiagram() {
   return (
     <svg viewBox="0 0 320 200" className="h-full w-full" aria-hidden="true">
@@ -33,7 +35,7 @@ function HandDiagram() {
       <text x="282" y="38" fontFamily="Special Elite, monospace" fontSize="9" fill="#2C4A6B">SETAE</text>
       <line x1="100" y1="100" x2="50" y2="80" stroke="#2C4A6B" strokeWidth="1.2" />
       <text x="20" y="76" fontFamily="Special Elite, monospace" fontSize="9" fill="#2C4A6B">SPATULAE</text>
-      <text x="16" y="188" fontFamily="Special Elite, monospace" fontSize="8" fill="#8B7355" letterSpacing="1">FIG. A · PALMAR SURFACE</text>
+      <text x="16" y="188" fontFamily="Special Elite, monospace" fontSize="8" fill="#8B7355" letterSpacing="1">FIG. 1 · PALMAR SURFACE</text>
     </svg>
   )
 }
@@ -183,15 +185,24 @@ const diagrams = {
   dna: DnaDiagram,
 }
 
-export default function SystemDiagram({ type }) {
+export default function SystemDiagram({ type, systemId, secondaryTypes = [] }) {
   const Diagram = diagrams[type] || HandDiagram
+
+  const belowType = systemId === 1 ? 'footComparison'
+    : systemId === 5 ? 'strengthRatios'
+    : secondaryTypes[0]
+
   return (
-    <div className="relative h-[180px] w-full overflow-hidden sm:h-[200px]">
-      <Diagram />
-      {/* Slight registration offset overlay */}
-      <div className="pointer-events-none absolute inset-0 translate-x-[1px] translate-y-[1px] opacity-20 mix-blend-multiply">
-        <div className="h-full w-full bg-[#2C4A6B]/10" />
+    <div className="relative w-full overflow-hidden">
+      <div className="relative h-[180px] w-full sm:h-[200px]">
+        <Diagram />
+        <div className="pointer-events-none absolute inset-0 translate-x-[1px] translate-y-[1px] opacity-20 mix-blend-multiply">
+          <div className="h-full w-full bg-[#2C4A6B]/10" />
+        </div>
       </div>
+      {belowType && belowType !== 'vanderWaals' && belowType !== 'squareCubeLaw' && (
+        <SecondaryDiagramsBelow types={[belowType]} />
+      )}
     </div>
   )
 }

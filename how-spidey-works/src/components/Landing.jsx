@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import SpiderMan from './SpiderMan'
 import PaperTexture from './PaperTexture'
 import HalftonePattern from './HalftonePattern'
+import DustMotes from './DustMotes'
 
 function ActionStar({ className = '', style }) {
   return (
@@ -23,6 +24,7 @@ export default function Landing({ onEnter, onHotspot }) {
     <div className="relative min-h-screen overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
       <PaperTexture />
       <HalftonePattern id="landing-halftone" opacity={0.12} />
+      <DustMotes />
 
       <ActionStar className="absolute left-[6%] top-[12%] h-5 w-5 opacity-80" style={{ transform: 'rotate(-12deg)' }} />
       <ActionStar className="absolute right-[8%] top-[28%] h-4 w-4 opacity-70" style={{ transform: 'rotate(20deg)' }} />
@@ -84,7 +86,7 @@ export default function Landing({ onEnter, onHotspot }) {
         {/* Right: copy ~45% */}
         <section className="relative flex w-full flex-col justify-center px-6 pb-24 pt-2 lg:w-[45%] lg:px-10 lg:pb-20 lg:pt-16 xl:pr-16">
           <p className="mb-3 font-mono-zine text-[11px] tracking-[0.15em] text-[var(--news-blue)]">
-            CASE FILE No. 001 · MARVEL BIOLOGY SERIES
+            CASE FILE No. 1 · MARVEL BIOLOGY SERIES
           </p>
 
           <h1
@@ -151,7 +153,7 @@ export default function Landing({ onEnter, onHotspot }) {
             SPIDER-MAN BIOLOGY
           </span>
           <span className="font-mono-zine text-[10px] tracking-[0.15em] text-[var(--ink)] sm:text-[11px]">
-            01/06
+            1/6
           </span>
         </div>
       </footer>
